@@ -10,16 +10,25 @@
       <span class="pg-btn disabled">&larr;</span>
     {{ end }}
 
+    {{/* Truncated pagination: first, current and last page, with "…" for hidden runs, e.g.  1 … [5] … 20
+         - at the very start/end one neighbour is also shown so it never collapses to "[1] … 20"
+         - never more than 3 page numbers visible; 3 pages or fewer: every number is shown */}}
+    {{ $anchors := slice 1 $total $cur }}
+    {{ if eq $cur 1 }}{{ $anchors = $anchors | append 2 }}{{ end }}
+    {{ if eq $cur $total }}{{ $anchors = $anchors | append (sub $total 1) }}{{ end }}
+    {{ $all := le $total 3 }}
+
     {{ range .Paginator.Pagers }}
       {{ $n := .PageNumber }}
-      {{ if or (le $total 7) (or (le $n 2) (or (ge $n (sub $total 1)) (and (ge $n (sub $cur 2)) (le $n (add $cur 2))))) }}
+      {{ $show := or $all (in $anchors $n) }}
+      {{ if $show }}
         {{ if eq $n $cur }}
           <span class="pg-btn active">{{ $n }}</span>
         {{ else }}
           <a class="pg-btn" href="{{ .URL }}">{{ $n }}</a>
         {{ end }}
-      {{ else if and (or (eq $n 3) (eq $n (sub $total 2))) (or (lt $n (sub $cur 2)) (gt $n (add $cur 2))) }}
-        <span class="pg-btn disabled">&hellip;</span>
+      {{ else if in $anchors (sub $n 1) }}
+        <span class="pg-ellipsis" aria-hidden="true">&hellip;</span>
       {{ end }}
     {{ end }}
 
