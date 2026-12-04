@@ -1,0 +1,77 @@
+# About-page timeline, newest first. Rendered by layouts/partials/about/timeline.html
+# lane: main   = full-time roles and degrees (the trunk)
+# lane: branch = freelance / short-term work that ran alongside (a fork off the trunk)
+# kind: work | edu   (edu nodes are drawn hollow)
+# tag:  optional label chip shown next to the title
+- title: System Engineer (System Storage Infrastructure)
+  org: Sarawak Information Systems Sdn Bhd (SAINS)
+  meta: Full time · Kuching, Malaysia
+  dates: Aug 2025 – Present
+  lane: main
+  kind: work
+  bullets:
+    - Setup and troubleshot RedHat Linux VMs on a Hyperconverged Infrastructure (HCI) platform.
+    - Installed and managed Windows Server and VMware ESXi hosts.
+    - Assisted with data center projects including de-racking, labeling, cable management, and re-racking.
+
+- title: Mathematical Software Developer
+  org: BlueStem Group Sdn Bhd
+  meta: Freelance · Remote, Malaysia
+  dates: Feb 2025 – Mar 2026
+  lane: branch
+  kind: work
+  bullets:
+    - Debugged and extended a Python codebase for self-driving robots using forward/inverse kinematics with signature tracking.
+    - Used Jupyter Notebook to convert research-level mathematical equations into Python for complex computations.
+    - Applied machine learning techniques to process and analyze large datasets for research projects.
+
+- title: ICT Technician
+  org: Ori Pasti Ori (Kuching) Sdn Bhd
+  meta: Full time · Kuching, Malaysia
+  dates: May 2024 – Jul 2025
+  lane: main
+  kind: work
+  bullets:
+    - "Resolved over 300 technical issues on-site and remotely: PCs, laptops, MFPs, projectors, and enterprise software."
+    - Diagnosed LAN issues, deployed 4 Synology NAS systems, and installed UPS to minimise server downtime.
+    - Verified ICT product specs for 10 tenders ensuring technical accuracy for competitive bid submissions.
+
+- title: Software Engineer
+  org: Startup (NDA Signed)
+  meta: Freelance · Remote, Malaysia
+  dates: Mar 2024 – Jul 2025
+  lane: branch
+  kind: work
+  bullets:
+    - Prototyped a mobile app MVP with seven core features using FlutterFlow and Supabase, then transitioned to React Native and GCP.
+    - Conducted functional and UI/UX testing to ensure quality user experience.
+    - Contributed as backend developer, testing APIs with Postman to ensure secure data exchange.
+
+- title: Master of Engineering (Energy Efficiency in Technical Systems)
+  org: Technische Hochschule Brandenburg, Germany
+  dates: May 2021 – Nov 2023
+  lane: main
+  kind: edu
+  bullets:
+    - "Thesis: <em>Further Development of a JavaScript Library for Interactive Moodle Exercises in Engineering Subjects</em>"
+    - "Specialisation: Electrical and Information Systems"
+    - "Grade: Gesamtnote 1,7"
+
+- title: Electronics Engineer Intern
+  org: CEM Tuning Unternehmen
+  meta: Full time · Brandenburg, Germany
+  dates: Aug 2019 – Nov 2019
+  lane: branch
+  kind: work
+  bullets:
+    - Optimised and tested EEPROM/Flash memory files, cloning and testing over 60 ECUs for Audi, BMW, Renault, Skoda, and VW.
+    - Performed soldering on SMD, processor, and memory chips using contact, hot-air, and infrared methods.
+
+- title: Bachelor of Engineering (Electrical and Information Systems)
+  org: Technische Hochschule Brandenburg, Germany
+  dates: Oct 2017 – Apr 2021
+  lane: main
+  kind: edu
+  bullets:
+    - "Thesis: <em>Implementation of Sensor Fusion in Acoustic Source Localisation</em>"
+    - "Grade: Gesamtnote 2,2"

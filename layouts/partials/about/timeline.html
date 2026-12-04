@@ -1,0 +1,25 @@
+{{/* Git-graph style timeline. Data: data/timeline.yaml (newest first). */}}
+<p class="gl-legend"><span class="gl-key gl-key-work"></span> work &nbsp; <span class="gl-key gl-key-edu"></span> education &nbsp; &middot; branches = freelance / short-term work</p>
+<div class="gl">
+  {{ range $i, $e := site.Data.timeline }}
+  <div class="gl-row{{ if eq $e.lane "branch" }} is-branch{{ end }}">
+    <div class="gl-graph" aria-hidden="true">
+      <span class="gl-trunk"></span>
+      {{ if eq $e.lane "branch" }}
+      <span class="gl-b gl-arc gl-arc-top"></span>
+      <span class="gl-b gl-lane"></span>
+      <span class="gl-b gl-arc gl-arc-bot"></span>
+      {{ end }}
+      <span class="gl-node gl-node-{{ $e.kind }}{{ if eq $e.lane "branch" }} gl-b{{ end }}"></span>
+    </div>
+    <div class="gl-body">
+      <div class="exp-title">{{ $e.title }}{{ with $e.tag }}<span class="gl-tag{{ if eq $i 0 }} gl-tag-head{{ end }}">{{ . }}</span>{{ end }}</div>
+      <div class="exp-meta">{{ $e.org }}{{ with $e.meta }} &middot; {{ . }}{{ end }} <span class="exp-date">&mdash; {{ $e.dates }}</span></div>
+      <ul class="exp-list">
+        {{ range $e.bullets }}<li>{{ . | safeHTML }}</li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+  {{ end }}
+</div>

@@ -1,0 +1,55 @@
+# Defensive certifications, newest first. Grid rendered by layouts/partials/about/certs-grid.html
+
+- code: MCBTA
+  name: "CWL Certified Multi-Cloud Blue Team Analyst"
+  date: Sept 2026
+  issuer: CyberWarFare Labs
+  level: beginner
+  format: practical
+  url: "https://labs.cyberwarfare.live/credential/achievement/6ab13246ce6365c3b491f34d"
+  image: "Certified Multi-Cloud Blue Team Analyst by CyberWarFare Labs - Aaron September 2026.webp"
+
+- code: C3SA
+  name: "CWL Certified Cyber Security Analyst"
+  date: July 2026
+  issuer: CyberWarFare Labs
+  level: beginner
+  format: mcq
+  url: "https://labs.cyberwarfare.live/credential/achievement/6a6b4c538aed14e94c93b936"
+  image: "Certified Cyber Security Analyst by CyberWarFare Labs - Aaron July 2026.webp"
+
+- code: PTF
+  name: "CWL Purple Team Fundamentals"
+  date: Mar 2026
+  issuer: CyberWarFare Labs
+  level: beginner
+  format: mcq
+  url: "https://labs.cyberwarfare.live/credential/achievement/69bf7863344ef5c9289f96aa"
+  image: "Purple Fundamentals by CyberWarFare Labs - Aaron March 2026.webp"
+
+- code: BTF
+  name: "CWL Blue Team Fundamentals"
+  date: Mar 2026
+  issuer: CyberWarFare Labs
+  level: beginner
+  format: mcq
+  url: "https://labs.cyberwarfare.live/credential/achievement/69accc723dc04122a67809a2"
+  image: "Blue Team Fundamentals by CyberWarFare Labs - Aaron March 2026.webp"
+
+- code: SecAI+
+  name: "CompTIA SecAI+"
+  date: Oct 2025
+  issuer: CompTIA
+  level: beginner
+  format: mcq
+  url: "https://cp.certmetrics.com/comptia/en/public/verify/credential/3aca46c38e7046c189c186e1e8c3296a"
+  image: "CompTIA SecAI certificate - Aaron October 2025.webp"
+
+- code: Sec+
+  name: "CompTIA Security+"
+  date: Mar 2025
+  issuer: CompTIA
+  level: beginner
+  format: mcq
+  url: "https://cp.certmetrics.com/comptia/en/public/verify/credential/6S06SSKY61E4QN3F"
+  image: "CompTIA Security ce certificate - Aaron March 2025.webp"

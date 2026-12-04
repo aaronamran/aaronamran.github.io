@@ -1,0 +1,46 @@
+# Infrastructure & Cloud certifications (incl. Oracle OCI AI), newest first. Grid rendered by layouts/partials/about/certs-grid.html
+
+- code: OCI AI
+  name: "Oracle OCI AI Foundations Associate"
+  date: Sep 2025
+  issuer: Oracle
+  level: beginner
+  format: mcq
+  url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=015FBCEECB1F5EBF05F1124ADF5CCD41CD4B8CE931278DF1E5EAA1C8F2C2BB09"
+  image: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate by Oracle - Aaron September 2025.webp"
+
+- code: OCI
+  name: "Oracle OCI Foundations Associate"
+  date: Aug 2025
+  issuer: Oracle
+  level: beginner
+  format: mcq
+  url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=FA083ACE5AD702449BCFDEB523F30CC6C3D0B8B6AED5043D0CCA79889F7FB06B"
+  image: "Oracle Cloud Infrastructure 2025 Certified Foundations Associate by Oracle - Aaron August 2025.webp"
+
+- code: AZ-900
+  name: "Microsoft Azure Fundamentals (AZ-900)"
+  date: Jun 2025
+  issuer: Microsoft
+  level: beginner
+  format: mcq
+  url: "https://learn.microsoft.com/api/credentials/share/en-us/aaronamran/F8BECC4D79AC7F58?sharingId"
+  image: "Microsoft AZ-900 Azure Fundamentals - Aaron June 2025.webp"
+
+- code: A+
+  name: "CompTIA A+"
+  date: May 2025
+  issuer: CompTIA
+  level: beginner
+  format: mcq
+  url: "https://cp.certmetrics.com/comptia/en/public/verify/credential/Y3Q9FQFYW11Q5292"
+  image: "CompTIA A ce certificate - Aaron May 2025.webp"
+
+- code: ICCA
+  name: "INE Certified Cloud Associate"
+  date: Jan 2025
+  issuer: INE Security
+  level: beginner
+  format: mcq
+  url: "https://certs.ine.com/fb44cd9e-6c97-4057-8f3d-4cb40b92ebc0"
+  image: "INE Certified Cloud Associate by INE - Aaron Jan 2025.webp"

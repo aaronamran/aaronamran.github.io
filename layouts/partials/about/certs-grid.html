@@ -1,0 +1,8 @@
+{{/* Certificate image grid. Call with: (dict "id" "cert-offensive" "items" site.Data.certs_offensive) */}}
+<div class="cert-grid" id="{{ .id }}">
+  {{ range .items }}
+  <a href="{{ .url }}" target="_blank" rel="noopener" class="cert-card" data-cert="{{ .code }}" aria-label="{{ .name }} credential">
+    <img src="/assets/certs/{{ .image }}" alt="{{ .name }} certificate" loading="lazy">
+  </a>
+  {{ end }}
+</div>

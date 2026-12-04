@@ -625,8 +625,89 @@ Nmap done: 1 IP address (1 host up) scanned in 0.05 seconds
 
 
 ### 2.7 Performance {#ch2.7-performance}
+- Important when scanning an extensive network or dealing with low network bandwidth.
+- Options for Nmap:
+  - Speed: `-T <0-5>`
+  - Frequency: `--min-parellelism <number>`
+  - Timeouts: `--max-rtt-timeout <time>`
+  - Number of packets sent simultaneously: `--min-rate <number>`
+  - Number of retries: `--max-retries <number>`
+
+#### Timeouts
+- When Nmap sends a packet, it takes some time (`Round-Trip-Time`-`RTT`) to receive a response from the scanned port. Generally, Nmap starts with a high timeout (`--min-RTT-timeout`) if 100ms.
+  - Default Scan vs Optimised RTT:
+    ```Console
+    # Default Scan
+    aaronamran@htb[/htb]$ sudo nmap 10.129.2.0/24 -F
+
+    <SNIP>
+    Nmap done: 256 IP addresses (10 hosts up) scanned in 39.44 seconds
+
+    # Optimised RTT
+    aaronamran@htb[/htb]$ sudo nmap 10.129.2.0/24 -F --initial-rtt-timeout 50ms --max-rtt-timeout 100ms
+
+    <SNIP>
+    Nmap done: 256 IP addresses (8 hosts up) scanned in 12.29 seconds
+    ```
+
+    Comparing both scans shows that if the initial RTT timeout (`--initial-rtt-timeout`) is too short, some hosts will be overlooked.
+
+#### Max Retries
+- Lowering the retry rate of sent packets (`--max-retries`) increases scan speed. (Default value is `10`, we can lower it to `0` to allow Nmap to skip a port if it does not receive any response from the port)
+  - Default Scan vs Reduced Retries: 
+    ```Console
+    # Default Scan
+    aaronamran@htb[/htb]$ sudo nmap 10.129.2.0/24 -F | grep "/tcp" | wc -l
+
+    23
+
+    # Reduced Retries
+    aaronamran@htb[/htb]$ sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
+
+    21
+    ```
+
+    This also proves that accelerating scans tends to overlook important information.
+
+#### Rates
+- Knowing the network bandwidth allows us to work with the rate of packets sent, which significantly speeds up our scans with Nmap.
+  - Default Scan vs Optimised Scan
+    ```Console
+    # Default Scan
+    aaronamran@htb[/htb]$ sudo nmap 10.129.2.0/24 -F -oN tnet.default
+
+    <SNIP>
+    Nmap done: 256 IP addresses (10 hosts up) scanned in 29.83 seconds
+
+    
+    # Optimised Scan
+    aaronamran@htb[/htb]$ sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
+
+    <SNIP>
+    Nmap done: 256 IP addresses (10 hosts up) scanned in 8.67 seconds
+    ```
+
+#### Timing
+- Timing settings cannot always be optimised manually in a black-box pentest. That is why Nmap offers 6 different timing templates (`-T <0-5>`) for us to use. These values determine the aggressiveness of our scans. The default timing template (`-T 3`) is used when we did not define anything.
+  - `-T 0` / `-T paranoid`
+  - `-T 1` / `-T sneaky`
+  - `-T 2` / `-T polite`
+  - `-T 3` / `-T normal`
+  - `-T 4` / `-T aggressive`
+  - `-T 5` / `-T insane`
 
 
+### 2.8 Firewall and IDS/IPS Evasion {#ch2.8-firewall-and-ids-ips-evasion}
+- Dropped packets are ignored, and no response is returned from the host.
+- Rejected packets elicit an explicit response. TCP packets are returned with an RST flag, while ICMP contain different types of error code such as:
+  - Net Unreachable
+  - Net Prohibited
+  - Host Unreachable
+  - Host Prohibited
+  - Port Unreachable
+  - Proto Unreachable
+- Nmap's TCP ACK scan (`-sA`) method is much harder to filter for firewalls and IDS/IPS systems than regular SYN (`-sS`) or Connect scans (`-sT`) because they only send a TCP packet with only the `ACK` flag. When a port is closed or open, the host must respond with an `RST` flag. Unlike outgoing connections, all connection attempts (with the `SYN` flag) from external networks are usually blocked by firewalls. However, the packets with the `ACK` flag are often passed by the firewall because the firewall cannot determine whether the connection was first established from the external network or the internal network.
+- 
 
 
 

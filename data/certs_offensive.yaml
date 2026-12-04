@@ -1,0 +1,34 @@
+# Offensive certifications, newest first. Grid rendered by layouts/partials/about/certs-grid.html
+# Images live in static/assets/certs/.
+- code: API-RTA
+  name: CWL Certified API Red Team Analyst
+  date: Sept 2026
+  issuer: CyberWarFare Labs
+  level: beginner
+  format: practical
+  url: https://labs.cyberwarfare.live/credential/achievement/6aab2e8b65159096bae49249
+  image: Certified API Red Team Analyst by CyberWarFare Labs - Aaron September 2026.webp
+- code: CRT-COI
+  name: CWL Certified Red Team - CredOps Infiltrator
+  date: Aug 2026
+  issuer: CyberWarFare Labs
+  level: intermediate
+  format: mcq
+  url: https://labs.cyberwarfare.live/credential/achievement/6a8252740c2bad592288bdae
+  image: Certified Red Team - CredOps Infiltrator (CRT‑COI) by CyberWarFare Labs - Aaron August 2026.webp
+- code: WEB-RTA
+  name: CWL Certified Web Red Team Analyst
+  date: July 2026
+  issuer: CyberWarFare Labs
+  level: beginner
+  format: practical
+  url: https://labs.cyberwarfare.live/credential/achievement/6a6b4505345e0a581617e549
+  image: Web Red Team Analyst by CyberWarFare Labs - Aaron July 2026.webp
+- code: eJPT
+  name: INE eLearnSecurity Junior Penetration Tester
+  date: May 2025
+  issuer: INE Security
+  level: beginner
+  format: practical
+  url: https://certs.ine.com/577baeea-2f51-4c48-8547-bc84c327ccb4#acc.vRcqDJbp
+  image: eJPT Junior Penetration Tester by INE - Aaron May 2025.webp
