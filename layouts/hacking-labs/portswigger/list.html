@@ -12,8 +12,7 @@
     <main class="posts-col">
       <a href="/hacking-labs/" class="back-link">&larr; Hacking Labs</a>
       <p class="col-label" style="margin-top:1rem">PortSwigger</p>
-      <p class="about-quote">Categorised lab platform for hands-on cybersecurity exercises. <a href="https://portswigger.net" target="_blank" rel="noopener">[portswigger.net]</a></p>
-
+      
       {{ $paginator := .Paginate .Pages 10 }}
       {{ range $paginator.Pages }}
       <a class="post-row" href="{{ .RelPermalink }}">

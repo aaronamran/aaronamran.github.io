@@ -12,8 +12,7 @@
     <main class="posts-col">
       <a href="/hacking-labs/" class="back-link">&larr; Hacking Labs</a>
       <p class="col-label" style="margin-top:1rem">Hack Smarter</p>
-      <p class="about-quote">Structured cybersecurity course catalog with hands-on offensive security labs. <a href="https://hacksmarter.org/catalog" target="_blank" rel="noopener">[hacksmarter.org/catalog]</a></p>
-
+      
       {{ $paginator := .Paginate .Pages 10 }}
       {{ range $paginator.Pages }}
       <a class="post-row" href="{{ .RelPermalink }}">
