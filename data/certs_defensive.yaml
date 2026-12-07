@@ -53,3 +53,10 @@
   format: mcq
   url: "https://cp.certmetrics.com/comptia/en/public/verify/credential/6S06SSKY61E4QN3F"
   image: "CompTIA Security ce certificate - Aaron March 2025.webp"
+
+- code: MCSI-INTERN
+  name: "MCSI Certified Remote Cybersecurity Intern"
+  date: Dec 2024
+  issuer: MOSSE Institute
+  url: "https://students.mosse-institute.com/student/nxCLnZGLgyOUMpnDw16rtDvYuTF2"
+  image: "MCSI Certified Remote Cybersecurity Intern - Aaron Dec 2024.webp"

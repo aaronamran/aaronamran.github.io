@@ -707,7 +707,19 @@ Nmap done: 1 IP address (1 host up) scanned in 0.05 seconds
   - Port Unreachable
   - Proto Unreachable
 - Nmap's TCP ACK scan (`-sA`) method is much harder to filter for firewalls and IDS/IPS systems than regular SYN (`-sS`) or Connect scans (`-sT`) because they only send a TCP packet with only the `ACK` flag. When a port is closed or open, the host must respond with an `RST` flag. Unlike outgoing connections, all connection attempts (with the `SYN` flag) from external networks are usually blocked by firewalls. However, the packets with the `ACK` flag are often passed by the firewall because the firewall cannot determine whether the connection was first established from the external network or the internal network.
-- 
+
+
+#### Detect IDS/IPS
+- Unlike firewalls and their rules, detection of IDS/IPS systems is more difficult because these are passive traffic monitoring systems that examine all connections between hosts.
+- Several VPS with different IP addresses are recommended to determine if the systems are on the target network during a penetration test.
+
+
+#### Decoys
+- There are cases where sysadmins block specific subnets from different regions to prevent access.
+- Nmap has a Decoy scanning method (`-D`) which generates various random IP addresses inserted into the IP header to disguise the origin of the packet sent.
+- We can randomly generate (`RND`) a specific number of IP addresses separated by a colon (`:`). Our real IP address is then randomly placed between the generated IP addresses. If our real IP address is not in one of the sources, we never see the replies and the scan is useless.
+- Note that the decoys must be alive, otherwise the service on the target may be unreachable due to SYN-flooding security mechanisms.
+- Decoys are meant for evading simple IP-based blocking or logging, and is not meant for stealth or anonymity.
 
 
 

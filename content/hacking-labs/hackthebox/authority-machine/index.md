@@ -685,7 +685,7 @@ Certificate Templates
 ```
 
 <p class="mb-3">The CorpVPN certificate template allows all domain computers to enroll and is vulnerable to ESC1, which allows the enrollee to supply an arbitrary Subject Alternate Name (SAN). This means we can request a certificate on behalf of another user, such as a Domain Admin.</p>
-<p class="mb-5"><strong>Answer:</strong> </p>
+<p class="mb-5"><strong>Answer:</strong> CorpVPN</p>
 <br />
 
 
