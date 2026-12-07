@@ -38,6 +38,13 @@
 
       <h3 class="subcategory-title">Infrastructure &amp; Cloud</h3>
       {{ partial "about/certs-grid.html" (dict "id" "cert-cloud" "items" site.Data.certs_cloud) }}
+
+      {{/*
+      Enable once the first entry is added to data/certs_labs.yaml:
+
+      <h3 class="subcategory-title">Pro Labs &amp; Ranges</h3>
+      {{ partial "about/certs-grid.html" (dict "id" "cert-labs" "items" site.Data.certs_labs) }}
+      */}}
     </main>
 
     <aside class="sidebar">

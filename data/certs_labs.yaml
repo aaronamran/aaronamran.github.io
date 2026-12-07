@@ -1,0 +1,19 @@
+# Pro Labs & Ranges completion certificates, newest first.
+# Grid rendered by layouts/partials/about/certs-grid.html
+# The section in layouts/certifications/list.html is commented out until the first entry is added.
+#
+# Template (uncomment and fill in, drop the leading "# "):
+#
+# - code: DANTE
+#   name: "HTB Pro Lab: Dante"
+#   date: Jan 2027
+#   issuer: Hack The Box
+#   url: "https://..."
+#   image: "Dante Pro Lab by Hack The Box - Aaron January 2027.webp"
+#
+# - code: EXAMPLE-RANGE
+#   name: "Hack Smarter: <range name>"
+#   date: Feb 2027
+#   issuer: Hack Smarter
+#   url: "https://..."
+#   image: "<range name> by Hack Smarter - Aaron February 2027.webp"
