@@ -134,10 +134,10 @@
           {{ end }}
         {{ end }}
         <a class="post-row{{ if not $inPage }} lab-out{{ end }}"
-           href="{{ .RelPermalink }}"
-           data-inpage="{{ if $inPage }}1{{ else }}0{{ end }}"
-           data-type="{{ $type }}"
-           data-search="{{ lower (printf "%s %s %s" .Title (.Params.excerpt | default "") (.Params.prog | default "")) }}">
+          href="{{ .RelPermalink }}"
+          data-inpage="{{ if $inPage }}1{{ else }}0{{ end }}"
+          data-type="{{ $type }}"
+          data-search="{{ lower (printf "%s %s %s" .Title (.Params.excerpt | default "") (.Params.prog | default "")) }}">
           <div class="post-body">
             <h2 class="post-title">{{ .Title }}</h2>
             {{ if .Params.excerpt }}<p class="post-excerpt">{{ .Params.excerpt }}</p>{{ end }}

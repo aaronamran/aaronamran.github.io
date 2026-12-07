@@ -13,14 +13,20 @@
       <a href="/hacking-labs/" class="back-link">&larr; Hacking Labs</a>
       <p class="col-label" style="margin-top:1rem">{{ .Title }}</p>
 
+      {{ partial "lab-search.html" . }}
+
+      <div id="labList">
       {{ range .Pages }}
-      <a class="post-row" href="{{ .RelPermalink }}">
+      <a class="post-row" href="{{ .RelPermalink }}" data-inpage="1"
+        data-search="{{ lower (printf "%s %s" .Title (.Params.excerpt | default "")) }}">
         <div class="post-body">
           <h2 class="post-title">{{ .Title }}</h2>
           {{ if .Params.excerpt }}<p class="post-excerpt">{{ .Params.excerpt }}</p>{{ end }}
         </div>
       </a>
       {{ end }}
+      </div>
+      <p id="labEmpty" class="lab-empty">No writeups match your search.</p>
 
       {{ if not .Pages }}
       <p style="color:var(--text-faint);font-size:0.72rem;margin-top:2rem">Writeups coming soon.</p>
@@ -31,9 +37,9 @@
         <p class="col-label">Platform</p>
         <a href="https://portswigger.net" target="_blank" rel="noopener" class="about-link">&#8599; portswigger.net</a>
       </div>
-      <div class="sb-block sb-stats">
+      <!-- <div class="sb-block sb-stats">
         <div class="stat-box"><span class="stat-num">{{ len .Pages }}</span><span class="stat-label">labs</span></div>
-      </div>
+      </div> -->
     </aside>
   </div>
 {{ end }}

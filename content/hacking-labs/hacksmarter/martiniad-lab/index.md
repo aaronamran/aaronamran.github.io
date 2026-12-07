@@ -1,7 +1,7 @@
 ---
 title: 'MartiniAD'
 date: '2026-12-06'
-excerpt: 'Easy - Windows (AD Exploitation)'
+excerpt: 'Easy - Windows (Active Directory)'
 prog: 'Hack Smarter Labs - December 2026'
 type: 'labs'
 ---
@@ -13,12 +13,13 @@ type: 'labs'
 <div class="writeup-date">December 2026 &middot; Labs</div>
 </div>
 </div>
-<p class="lead mb-4">An adult beverage company "Martini Bars" recently had a corporate breach and the compliance and risk team dictates they perform a penetration test at one of their branch offices. The Hack Smarter team has been authorized to perform an internal black box pentest.
+<p class="lead mb-4"><b>Objective</b><br />
+An adult beverage company "Martini Bars" recently had a corporate breach and the compliance and risk team dictates they perform a penetration test at one of their branch offices. The Hack Smarter team has been authorized to perform an internal black box pentest.
 <br /><br />
-Initial Access<br />
+<b>Initial Access</b><br />
 The client has provided you with VPN access to their internal network, but no credentials.
 <br /><br />
-Open Ports
+<b>Open Ports</b>
 
 ```
 53/tcp    open  domain

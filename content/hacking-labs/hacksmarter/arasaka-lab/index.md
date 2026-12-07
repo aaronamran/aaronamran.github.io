@@ -1,7 +1,7 @@
 ---
 title: 'Arasaka'
 date: '2026-12-06'
-excerpt: 'Easy - Windows (AD Exploitation)'
+excerpt: 'Easy - Windows (Active Directory)'
 prog: 'Hack Smarter Labs - December 2026'
 type: 'labs'
 ---
@@ -15,15 +15,15 @@ type: 'labs'
 </div>
 <p class="lead mb-4">Starting Credentials: <code>faraday</code>:<code>hacksmarter123</code>
 <br /><br />
-Objective and Scope<br />
+<b>Objective and Scope</b><br />
 You are a member of the Hack Smarter Red Team. This penetration test will operate under an assumed breach scenario, starting with valid credentials for a standard domain user, <code>faraday</code>.
-
+<br />
 The primary goal is to simulate a realistic attack, identifying and exploiting vulnerabilities to escalate privileges from a standard user to a Domain Administrator.
 </p>
 
 
 <h4 class="mb-3">Tasks</h4>
-<p class="mb-2"><strong>Question 1:</strong> What is is the root flag?</p>
+<p class="mb-2"><strong>Question 1:</strong> What is the root flag?</p>
 <p class="mb-3">We begin with a Nmap scan.</p>
 
 ```console

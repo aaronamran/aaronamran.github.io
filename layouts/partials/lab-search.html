@@ -1,0 +1,65 @@
+<style>
+  .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1rem 0 1.25rem; }
+  .lab-search-wrap { position: relative; flex: 1; min-width: 160px; max-width: 280px; }
+  .lab-search {
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    background: var(--bg);
+    border: 1px solid var(--border-mid);
+    color: var(--text);
+    padding: 0.4rem 1.8rem 0.4rem 0.6rem;
+    transition: border-color 0.15s;
+  }
+  .lab-search:focus { outline: none; border-color: var(--accent); }
+  .lab-search::placeholder { color: var(--text-faint); }
+  .lab-clear {
+    position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--text-faint);
+    font-family: var(--mono); font-size: 0.85rem; line-height: 1;
+    cursor: pointer; padding: 0.1rem 0.2rem; display: none;
+  }
+  .lab-clear:hover { color: var(--accent); }
+  .lab-search-wrap.has-value .lab-clear { display: block; }
+  .lab-empty { color: var(--text-faint); font-size: 0.72rem; margin-top: 2rem; display: none; }
+  .post-row.lab-out, .post-row.lab-hidden { display: none; }
+</style>
+
+<div class="lab-controls">
+  <div class="lab-search-wrap" id="labSearchWrap">
+    <input type="text" id="labSearch" class="lab-search" placeholder="Search keyword...">
+    <button type="button" class="lab-clear" id="labClear" aria-label="Clear search">&times;</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var search = document.getElementById('labSearch');
+    var searchWrap = document.getElementById('labSearchWrap');
+    var clearBtn = document.getElementById('labClear');
+    var rows = document.querySelectorAll('#labList .post-row');
+    var emptyMsg = document.getElementById('labEmpty');
+    var pagination = document.querySelector('.sb-pagination');
+
+    function applyFilters() {
+      var q = search.value.trim().toLowerCase();
+      var visibleCount = 0;
+      rows.forEach(function (row) {
+        var show = q ? row.dataset.search.indexOf(q) !== -1 : row.dataset.inpage === '1';
+        row.classList.remove('lab-out');
+        row.classList.toggle('lab-hidden', !show);
+        if (show) visibleCount++;
+      });
+      if (pagination) pagination.style.display = q ? 'none' : '';
+      emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      searchWrap.classList.toggle('has-value', search.value.length > 0);
+    }
+
+    search.addEventListener('input', applyFilters);
+    clearBtn.addEventListener('click', function () {
+      search.value = '';
+      applyFilters();
+      search.focus();
+    });
+  });
+</script>
