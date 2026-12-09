@@ -1413,6 +1413,12 @@ table.default-table td ul {
   line-height: 1.75;
 }
 
+/* Markdown images are wrapped in a <p>; don't let the reading-measure
+   cap shrink them below the full column width */
+.writeup-body p:has(> img) {
+  max-width: none;
+}
+
 .writeup-body .lead {
   max-width: 88ch;
   font-size: 1rem;
@@ -1870,8 +1876,10 @@ table.default-table td ul {
   margin-bottom: 1rem !important;
 }
 .writeup-body img:not(.writeup-logo) {
-  width: auto;
-  max-width: 100%;
+  /* !important overrides the inline "max-width:720px; width:auto" on
+     screenshots in the markdown so they fill the text column */
+  width: 100% !important;
+  max-width: 100% !important;
   height: auto;
   display: block;
   border: 1px solid var(--border);
