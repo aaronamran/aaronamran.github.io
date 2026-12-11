@@ -1559,18 +1559,100 @@ table.default-table td ul {
 .note-layout.toc-left .writeup-body { order: 2; }
 .note-layout.toc-left .note-toc { order: 1; }
 
+/* chapters toggle: mobile only */
+.toc-rail, .toc-backdrop { display: none; }
+
 @media (max-width: 680px) {
-  .note-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;   /* NEW */
+  /* .note-layout.toc-left is listed too: it has higher specificity than
+     plain .note-layout, so without it the 2-column grid survives on mobile */
+  .note-layout,
+  .note-layout.toc-left {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 1rem;
     overflow-y: visible;
   }
-  .note-toc {
-    position: static;
-    max-height: none;
-    border-right: none;
-    align-self: auto;
+  /* floating edge rail (top / chapters / bottom): fixed near the top-left, above the drawer */
+  .toc-rail {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 30vh;
+    z-index: 1002;
+    background: color-mix(in srgb, var(--bg-sidebar) 40%, transparent);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    overflow: hidden;
+    box-shadow: none;
+    transition: left 0.25s ease;
   }
+  .note-layout.toc-open .toc-rail { left: min(85vw, 320px); }
+  .toc-rail-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .toc-rail-btn + .toc-rail-btn { border-top: 1px solid var(--border); }
+  .toc-rail-btn:active { color: var(--accent); }
+  .toc-toggle-label { display: none; }
+  .toc-toggle-icon { color: var(--accent); font-size: 0.9rem; }
+  /* off-canvas drawer sliding in from the left */
+  .note-toc,
+  .note-layout.toc-left .note-toc {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1001;
+    width: min(85vw, 320px);
+    max-height: none;
+    padding: 1.5rem 1.25rem;
+    overflow-y: auto;
+    border: none;
+    border-right: 1px solid var(--border);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .note-layout.toc-open .note-toc {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+  .toc-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .note-layout.toc-open .toc-backdrop { opacity: 1; pointer-events: auto; }
+  .note-layout .writeup-body,
+  .note-layout.toc-left .writeup-body {
+    max-width: 100%;
+  }
+  /* wide code blocks / tables scroll inside themselves instead of widening the page */
+  .knowledge-body pre,
+  .knowledge-body table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .knowledge-body table { display: block; }
 }
 
 /* ══════════════════════

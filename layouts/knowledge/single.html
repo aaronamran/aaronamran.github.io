@@ -1,5 +1,13 @@
 {{ define "main" }}
 <div class="note-layout toc-left">
+  <div class="toc-rail">
+    <button type="button" class="toc-rail-btn" id="scrollTop" aria-label="Scroll to top">&#9650;</button>
+    <button type="button" class="toc-rail-btn toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav" aria-label="Toggle chapters">
+      <span class="toc-toggle-icon" aria-hidden="true">&#9776;</span><span class="toc-toggle-label">Chapters</span>
+    </button>
+    <button type="button" class="toc-rail-btn" id="scrollBottom" aria-label="Scroll to bottom">&#9660;</button>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
   <aside class="note-toc">
     <p class="col-label">Chapters</p>
     <nav id="tocNav">
@@ -15,6 +23,22 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+  // mobile only: collapse/expand the chapter list (button is hidden via CSS on desktop)
+  const layout = document.querySelector(".note-layout");
+  const tocToggle = document.getElementById("tocToggle");
+  const setToc = (open) => {
+    layout.classList.toggle("toc-open", open);
+    tocToggle.setAttribute("aria-expanded", open);
+    tocToggle.querySelector(".toc-toggle-icon").innerHTML = open ? "&#10005;" : "&#9776;";
+    tocToggle.querySelector(".toc-toggle-label").textContent = open ? "Close" : "Chapters";
+  };
+  document.getElementById("tocBackdrop").addEventListener("click", () => setToc(false));
+  document.getElementById("scrollTop").addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.getElementById("scrollBottom").addEventListener("click", () =>
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
+  tocToggle.addEventListener("click", () => setToc(!layout.classList.contains("toc-open")));
+
   const scrollEl = document.querySelector(".note-layout");
   const links = Array.from(document.querySelectorAll("#tocNav a"));
   const headings = links
@@ -34,7 +58,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // stays active for the whole chapter, not just while the heading itself is on screen
   const onScroll = () => {
-    const triggerLine = scrollEl.getBoundingClientRect().top + scrollEl.clientHeight * 0.15;
+    const mobile = window.matchMedia("(max-width: 680px)").matches;
+    const triggerLine = mobile ? window.innerHeight * 0.15
+      : scrollEl.getBoundingClientRect().top + scrollEl.clientHeight * 0.15;
     let activeIndex = 0;
     headings.forEach((h, i) => {
       if (h.getBoundingClientRect().top <= triggerLine) activeIndex = i;
@@ -53,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   scrollEl.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
 });
