@@ -1589,7 +1589,17 @@ table.default-table td ul {
     overflow: hidden;
     box-shadow: none;
     transition: left 0.25s ease;
+    will-change: transform;   /* own compositor layer: stays put during touch-scroll */
+    transform: translateZ(0);
   }
+  /* any sideways overflow makes the mobile browser pan the layout viewport,
+     which drags fixed elements around - clip it so the page can only scroll vertically */
+  .site-frame {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  .knowledge-body { overflow-wrap: anywhere; }
+  .knowledge-body pre { overflow-wrap: normal; }
   .note-layout.toc-open .toc-rail { left: min(85vw, 320px); }
   .toc-rail-btn {
     display: flex;
@@ -2208,6 +2218,7 @@ table.default-table td ul {
     border-left: none;
     border-right: none;
     overflow: visible;
+    overflow-x: clip;   /* no sideways page scroll on mobile (keeps fixed buttons steady) */
     max-height: none;
   }
 
