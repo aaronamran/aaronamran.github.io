@@ -1004,10 +1004,71 @@ intext:name inurl:blob.core.windows.net
 - Standard Nmap scan for FTP port 21: `sudo nmap -sV -p21 -sC -A [TARGET_IP]`
 - Netcat or Telnet can also be used to interact with the FTP server: `nc -nv [TARGET_IP] 21` / `telnet [TARGET_IP] 21`
 - If the FTP server runs with TLS/SSL encryption, we need a client such as `openssl`: `openssl s_client -connect [TARGET_IP]:21 -starttls ftp`
-- 
 
 
 #### SMB
+- A client-server protocol that regulates access to files, directories and other network resources such as printers, routers, or interfaces.
+- SMB server can provide arbitrary parts of its local file system as shares. Access rights are defined by `Access Control Lists` (`ACL`).
+- ACLs can be controlled in a fine-grained manner based on attributes such as `execute`, `read`, and `full access` for individuals or groups.
+- ACLs are based on shares and do not correspond to rights assigned locally on server.
+
+
+#### Samba and Default Configuration
+- Samba is the alternative implementation for SMB server for Unix-based OS. It implements the Common Internet File System (`CIFS`) network protocol. CIFS is a dialect of SMB.
+
+<table class="default-table">
+  <thead>
+    <tr>
+      <th>SMB Version</th>
+      <th>Supported</th>
+      <th>Features</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>CIFS</code></td>
+      <td>Windows NT 4.0</td>
+      <td>Communication via NetBIOS interface. Primarily aligns with SMB 1. Connections typically occur over TCP ports <code>137</code>, <code>138</code>, and <code>139</code>. Considered outdated but may still be used in specific environments.</td>
+    </tr>
+    <tr>
+      <td><code>SMB 1.0</code></td>
+      <td>Windows 2000</td>
+      <td>Direct connection via TCP (port <code>445</code>). Considered outdated but may still be used in specific environments.</td>
+    </tr>
+    <tr>
+      <td><code>SMB 2.0</code></td>
+      <td>Windows Vista, Windows Server 2008</td>
+      <td>Performance upgrades, improved message signing, caching feature. Preferred over older versions in modern infrastructures.</td>
+    </tr>
+    <tr>
+      <td><code>SMB 2.1</code></td>
+      <td>Windows 7, Windows Server 2008 R2</td>
+      <td>Locking mechanisms</td>
+    </tr>
+    <tr>
+      <td><code>SMB 3.0</code></td>
+      <td>Windows 8, Windows Server 2012</td>
+      <td>Multichannel connections, end-to-end encryption, remote storage access. Preferred in modern infrastructures.</td>
+    </tr>
+    <tr>
+      <td><code>SMB 3.0.2</code></td>
+      <td>Windows 8.1, Windows Server 2012 R2</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>SMB 3.1.1</code></td>
+      <td>Windows 10, Windows Server 2016</td>
+      <td>Integrity checking, AES-128 encryption</td>
+    </tr>
+  </tbody>
+</table>
+
+- In v3, Samba server gained ability to be a full member of an AD domain.
+- In v4, Samba even provides an AD domain controller. It contains daemons such as SMB server daemon (`smbd`) and NetBIOS message block daemon (`nmbd`).
+- The Network Basic Input/Output System (`NetBIOS`) is an API developed by IBM to for computers to connect and share data within a network.
+- In a NetBIOS environment, a machine that comes online must register a name (`name registration`), either by reserving its own hostname on the network or through the NetBIOS Name Server (`NBNS`), which was later enhanced into the Windows Internet Name Service (`WINS`).
+- Settings for Samba can be viewed by running: `cat /etc/samba/smb.conf | grep -v "#\|\;"`
+- Examples of dangerous settings are: `browseable = yes`, `guest ok = yes`, `writable = yes`
 - 
 
 
