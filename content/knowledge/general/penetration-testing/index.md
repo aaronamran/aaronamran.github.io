@@ -1069,7 +1069,77 @@ intext:name inurl:blob.core.windows.net
 - In a NetBIOS environment, a machine that comes online must register a name (`name registration`), either by reserving its own hostname on the network or through the NetBIOS Name Server (`NBNS`), which was later enhanced into the Windows Internet Name Service (`WINS`).
 - Settings for Samba can be viewed by running: `cat /etc/samba/smb.conf | grep -v "#\|\;"`
 - Examples of dangerous settings are: `browseable = yes`, `guest ok = yes`, `writable = yes`
+- Command to restart the Samba service: `sudo systemctl restart smbd`
+- Connecting to share via SMBclient: `smbclient -N -L //[TARGET_IP]` (`-N`: null-session/anonymous access without credentials, `-L`: list server shares)
+- SMB allows us to execute local system commands using exclamation mark at the beginning without interrupting the connection: `!<cmd>` (Example: `!ls`, `!cat file.txt`)
+- From the admin POV, we can check connections using `smbstatus`, which also displays Samba version, who from which host and which share the client is connected. This is important once we have entered an (isolated) subnet that others can access.
+- Example: With domain-level security, the samba server acts as a member of a Windows domain. Each domain has at least one domain controller (DC), usually a Windows NT server providing password authentication. This DC provides the workgroup with a definitive password server. The DC keep track of users and passwords in their own `NTDS.dit` and `Security Authentication Module` (`SAM`) and authenticate each user when they log in for the first time and wish to access another machine's share.
+
+#### Samba Service Footprinting
+- Using Nmap: `sudo nmap [TARGET_IP] -sV -sC -p139,445`
+- If Nmap does not provide much info, an alternative tool is `rpcclient`, used for manual interaction with SMB and perform MS-RPC functions.
+- Remote Procedure Call (RPC) communicates via passing parameters and returning function value. It is central to work-sharing structures in networks and client-server architectures.
+- RPCclient usage: `rpcclient -U "" [TARGET_IP]`
+
+<table class="default-table">
+  <thead>
+    <tr>
+      <th>RPCclient Query</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>srvinfo</code></td>
+      <td>Retrive server information.</td>
+    </tr>
+    <tr>
+      <td><code>enumdomains</code></td>
+      <td>Enumerate all domains deployed in the network.</td>
+    </tr>
+    <tr>
+      <td><code>querydominfo</code></td>
+      <td>Provides domain, server, and user info of deployed domains.</td>
+    </tr>
+    <tr>
+      <td><code>netshareenumall</code></td>
+      <td>Enumerates all available shares.</td>
+    </tr>
+    <tr>
+      <td><code>netsharegetinfo &lt;share&gt;</code></td>
+      <td>Retrieve information for a specific share.</td>
+    </tr>
+    <tr>
+      <td><code>enumdomusers</code></td>
+      <td>Enumerate all domain users.</td>
+    </tr>
+    <tr>
+      <td><code>queryuser &lt;RID&gt;</code></td>
+      <td>Retrieve information about a specific user.</td>
+    </tr>
+    <tr>
+      <td><code>querygroup &lt;RID&gt;</code></td>
+      <td>Retrieve information about a specific group.</td>
+    </tr>
+  </tbody>
+</table>
+
+- To brute force user RIDs, run the following:
+
+```console
+for i in $(seq 500 1100);do rpcclient -N -U "" [TARGET_IP] -c "queryuser 0x$(printf '%x\n' $i)" | grep "User Name\|user_rid\|group_rid" && echo "";done
+```
+
+- The alternative to brute force user RIDs is the `samrdump.py` Python script from Impacket: `samrdump.py [TARGET_IP]`
+- Information obtained from `rpcclient` can also be obtained from using SMBMap (`smbmap -H [TARGET_IP]`) or CrackMapExec (`crackmapexec smb [TARGET_IP] --shares -u '' -p ''`).
+- enum4linux-ng can automate most of the queries: `./enum4linux-ng.py [TARGET_IP] -A`
+
+
+#### NFS
 - 
+
+
+
 
 
 

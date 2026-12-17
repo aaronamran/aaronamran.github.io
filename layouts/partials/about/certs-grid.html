@@ -1,8 +1,16 @@
 {{/* Certificate image grid. Call with: (dict "id" "cert-offensive" "items" site.Data.certs_offensive) */}}
 <div class="cert-grid" id="{{ .id }}">
   {{ range .items }}
-  <a href="{{ .url }}" target="_blank" rel="noopener" class="cert-card" data-cert="{{ .code }}" aria-label="{{ .name }} credential">
+  <div class="cert-card" data-cert="{{ .code }}">
     <img src="/assets/certs/{{ .image }}" alt="{{ .name }} certificate" loading="lazy">
-  </a>
+    <div class="cert-actions">
+      <button type="button" class="cert-btn cert-preview" data-src="/assets/certs/{{ .image }}" data-name="{{ .name }}" data-url="{{ .url }}" aria-label="Preview {{ .name }} certificate" title="Preview">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+      <a class="cert-btn" href="{{ .url }}" target="_blank" rel="noopener" aria-label="Open {{ .name }} credential in new tab" title="Open in new tab">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+  </div>
   {{ end }}
 </div>

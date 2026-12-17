@@ -20,8 +20,30 @@
     }
     .col-label + .subcategory-title { margin-top: 0.5rem; }
     .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; align-items: start; }
-    .cert-card { display: block; line-height: 0; }
+    .cert-card { display: block; line-height: 0; position: relative; overflow: hidden; border-radius: 6px; }
     .cert-card img { width: 100%; height: auto; display: block; }
+    .cert-actions {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.9rem;
+      background: rgba(0,0,0,0.55); opacity: 0; transition: opacity .2s ease;
+    }
+    .cert-card:hover .cert-actions,
+    .cert-card:focus-within .cert-actions { opacity: 1; }
+    .cert-btn {
+      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid var(--accent); background: rgba(20,20,20,0.85);
+      color: #fff; cursor: pointer; padding: 0; text-decoration: none; transition: background .15s, transform .15s;
+    }
+    .cert-btn:hover, .cert-btn:focus-visible { background: var(--accent); transform: scale(1.08); outline: none; }
+    @media (hover: none) { .cert-actions { opacity: 1; background: transparent; align-items: flex-end; justify-content: flex-end; padding: 0.5rem; } }
+
+    .cert-modal {
+      position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.8); padding: 2rem;
+    }
+    .cert-modal.open { display: flex; }
+    .cert-modal-box { position: relative; max-width: min(90vw, 1100px); max-height: 85vh; line-height: 0; }
+    .cert-modal-box img { max-width: 100%; max-height: 85vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+    .cert-modal-bar { position: absolute; top: -48px; right: 0; display: flex; gap: 0.6rem; }
   </style>
 
   <div class="content-grid">
@@ -50,4 +72,39 @@
     <aside class="sidebar">
     </aside>
   </div>
+
+  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <div class="cert-modal-box">
+      <div class="cert-modal-bar">
+        <a class="cert-btn" id="cert-modal-open" href="#" target="_blank" rel="noopener" aria-label="Open credential in new tab" title="Open in new tab">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+        <button type="button" class="cert-btn" id="cert-modal-close" aria-label="Close preview" title="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="cert-modal-img" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('cert-modal');
+      var img = document.getElementById('cert-modal-img');
+      var open = document.getElementById('cert-modal-open');
+      function close() { modal.classList.remove('open'); img.src = ''; }
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('.cert-preview');
+        if (b) {
+          img.src = b.dataset.src;
+          img.alt = b.dataset.name + ' certificate';
+          open.href = b.dataset.url;
+          modal.classList.add('open');
+          return;
+        }
+        if (e.target === modal || e.target.closest('#cert-modal-close')) close();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 {{ end }}
