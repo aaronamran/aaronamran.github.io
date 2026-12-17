@@ -36,6 +36,24 @@
   url: "https://labs.cyberwarfare.live/credential/achievement/69accc723dc04122a67809a2"
   image: "Blue Team Fundamentals by CyberWarFare Labs - Aaron March 2026.webp"
 
+- code: SOC100-2
+  name: "Level Effect SOC100-2"
+  date: Oct 2025
+  issuer: Level Effect
+  level: beginner
+  format: mcq
+  url: "https://training.leveleffect.com/exam-completion/979825ac848daaab"
+  image: "Level Effect SOC100-2 - Aaron March 2026.webp"
+
+- code: SOC100-1
+  name: "Level Effect SOC100-1"
+  date: Oct 2025
+  issuer: Level Effect
+  level: beginner
+  format: mcq
+  url: "https://training.leveleffect.com/exam-completion/d9d68ea0e9c5b4bf"
+  image: "Level Effect SOC100-1 - Aaron Feb 2026.webp"
+
 - code: SecAI+
   name: "CompTIA SecAI+"
   date: Oct 2025
@@ -54,9 +72,27 @@
   url: "https://cp.certmetrics.com/comptia/en/public/verify/credential/6S06SSKY61E4QN3F"
   image: "CompTIA Security ce certificate - Aaron March 2025.webp"
 
-- code: MCSI-INTERN
+- code: MRCI
   name: "MCSI Certified Remote Cybersecurity Intern"
   date: Dec 2024
-  issuer: MOSSE Institute
+  issuer: MCSI
   url: "https://students.mosse-institute.com/student/nxCLnZGLgyOUMpnDw16rtDvYuTF2"
   image: "MCSI Certified Remote Cybersecurity Intern - Aaron Dec 2024.webp"
+
+- code: GCS
+  name: "Google Cybersecurity"
+  date: Aug 2024
+  issuer: Coursera
+  level: beginner
+  format: mcq
+  url: "https://www.coursera.org/account/accomplishments/professional-cert/BINXG1X7OF8W"
+  image: "Google Cybersecurity by Google on Coursera - Aaron Aug 2024.webp"
+
+- code: IICS
+  name: "IBM and ISC2 Cybersecurity Specialist"
+  date: Jun 2024
+  issuer: Coursera
+  level: beginner
+  format: mcq
+  url: "https://www.coursera.org/account/accomplishments/professional-cert/HM53EFGYZJWT"
+  image: "IBM and ISC2 Cybersecurity Specialist by IBM & ISC2 on Coursera - Aaron June 2024.webp"
